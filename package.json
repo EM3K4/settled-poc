@@ -1,0 +1,32 @@
+{
+  "name": "settled-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Settled Phase 1: invoice fingerprint in a Stellar Testnet USDC payment MemoHash, independently verified",
+  "type": "module",
+  "engines": { "node": "^22.12.0 || >=24.0.0" },
+  "scripts": {
+    "setup": "tsx src/cli.ts setup",
+    "trustlines": "tsx src/cli.ts trustlines",
+    "balances": "tsx src/cli.ts balances",
+    "invoice": "tsx src/cli.ts invoice",
+    "fingerprint": "tsx src/cli.ts fingerprint",
+    "pay": "tsx src/cli.ts pay",
+    "verify": "tsx src/cli.ts verify",
+    "demo:tamper": "tsx src/cli.ts tamper",
+    "demo:failed": "tsx src/cli.ts failed-payment",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/invoice.test.ts tests/verify.test.ts",
+    "test:live": "vitest run tests/integration"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "dotenv": "18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

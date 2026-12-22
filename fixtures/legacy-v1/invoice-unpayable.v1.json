@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "invoiceId": "SETTLED-INV-UNPAYABLE",
+  "issuerName": "Alice Testnet Ltd",
+  "issuerAddress": "GDJNAIMY7SFMJ4ISRTM3NJNUQF4AY4F7RLCTPBB2HSLXSJCWQC5N3G2J",
+  "recipientName": "Bob Testnet Studio",
+  "recipientAddress": "GAGOGZVWU7RWHYAZEVL3MBOR2YWX5CQIZUG2G5CEXCGX2CCRRVJL3AEE",
+  "amount": "1000000.00",
+  "assetCode": "USDC",
+  "assetIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  "issuedAt": "2026-12-21T11:38:52.000Z"
+}

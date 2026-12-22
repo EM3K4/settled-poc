@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Secrets: .env holds the Alice and Bob secret keys. Never commit it.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Build, coverage and caches
+dist/
+build/
+coverage/
+.vitest/
+*.tsbuildinfo
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
