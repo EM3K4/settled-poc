@@ -334,6 +334,7 @@ settled-poc/
 │   └── legacy-v1/               retired schema-v1 invoices kept for the record
 ├── docs/TECHNICAL.md            schema, canonicalization, MemoHash, verification, architecture
 ├── .env.example                 variable names with placeholders only
+├── LICENSE                      MIT
 ├── .gitignore
 ├── package.json / package-lock.json
 └── tsconfig.json
@@ -350,3 +351,7 @@ settled-poc/
   Testnet data and are safe to publish.
 - If a secret is ever exposed, treat the Testnet accounts as compromised: delete `.env` and run
   `npm run setup` to create new ones.
+
+## License
+
+[MIT](LICENSE) © 2026 Nnaemeka Aaron
