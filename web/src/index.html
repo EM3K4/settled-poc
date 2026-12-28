@@ -3,80 +3,200 @@
 <head>
 <meta charset="utf-8">
 <!--CSP-->
-<title>Settled demo</title>
+<title>Settled: invoices that prove themselves</title>
+<meta name="description" content="Settled connects invoices to identifiable Stellar payment evidence. A Testnet proof of concept.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="FAVICON">
 <style>/*CSS*/</style>
 </head>
 <body>
-<header>
-  <strong>Settled</strong>
-  <span class="net">Stellar Testnet, no real money</span>
-  <nav aria-label="Main">
-    <a href="#invoice">Create</a><a href="#verify">Verify</a><a href="#evidence">Evidence</a>
-  </nav>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+
+<header class="bar" id="sitebar">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Settled, homepage"><!--LOGO-->Settled</a>
+    <nav aria-label="Homepage"><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#evidence">Evidence</a></nav>
+    <a class="btn primary open" href="#verify">Open app</a>
+  </div>
 </header>
 
-<main id="view-verify">
-  <section class="result" aria-live="polite" id="result"></section>
-  <section class="side">
-    <h1>Check a payment against its invoice</h1>
-    <div class="tries" id="tries" role="group" aria-label="Examples"></div>
-    <form id="vform" novalidate>
-      <label for="pick">Invoice</label>
-      <select id="pick">
-        <option value="sample">SETTLED-INV-0001, paid on Testnet</option>
-        <option value="mine" disabled>The invoice you created (none yet)</option>
-        <option value="json">Invoice JSON, pasted or edited</option>
-      </select>
-      <div id="jsonbox" hidden>
-        <label for="ijson">Invoice JSON</label>
-        <textarea id="ijson" rows="9" spellcheck="false" autocapitalize="off"></textarea>
+<header class="bar app" id="appbar" hidden>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Settled, homepage"><!--LOGO-->Settled</a>
+    <nav aria-label="App"><a href="#create">Create</a><a href="#verify">Verify</a><a href="#evidence">Evidence</a></nav>
+    <span class="net"><b>Stellar Testnet</b><span>no real money</span></span>
+  </div>
+</header>
+
+<div id="main" tabindex="-1">
+
+<main id="view-home" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <div class="pitch">
+        <p class="eyebrow">Stellar-powered payment verification</p>
+        <h1 tabindex="-1">Invoices that prove themselves.</h1>
+        <p class="lead">Know when a payment is real. Know what it paid for.</p>
+        <p>Settled connects invoices to identifiable Stellar payment evidence, helping businesses check whether transactions match the original invoice.</p>
+        <div class="row"><a class="btn primary big" href="#verify">Verify a payment</a><a class="btn big" href="#create">Create an invoice</a></div>
       </div>
-      <label for="hash">Transaction hash</label>
-      <textarea id="hash" rows="2" spellcheck="false" autocapitalize="off" placeholder="64 characters, from the payment"></textarea>
-      <fieldset id="srcs">
-        <legend>Read the transaction from</legend>
-        <label><input type="radio" name="src" id="src-live" value="live"> Stellar Testnet, live</label>
-        <label><input type="radio" name="src" id="src-rec" value="recorded"> Recorded copy</label>
-      </fieldset>
-      <p class="note" id="srcnote"></p>
-      <button type="submit" id="go">Check payment</button>
-    </form>
+      <figure class="scene">
+        <div class="paper">
+          <div class="top"><span>Invoice</span><b>SETTLED-INV-0001</b></div>
+          <p class="amount">1.00<small>USDC</small></p>
+          <dl><dt>Payee</dt><dd>Bob Testnet Studio</dd><dt>Payer</dt><dd>Alice Testnet Ltd</dd></dl>
+          <div class="strip"><span>Invoice fingerprint</span><div data-bars></div></div>
+        </div>
+        <div class="link" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="ledger">
+          <div class="strip"><span>Memo on the payment</span><div data-bars></div></div>
+          <div class="top"><span>Stellar transaction</span><b class="mono">9fac55c2…3382</b></div>
+          <dl><dt>Ledger</dt><dd>6366242</dd><dt>Network</dt><dd>Testnet</dd></dl>
+          <p class="stamp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payment verified, 14 of 14 checks</p>
+        </div>
+        <figcaption>Drawn from a real Testnet payment. Each bar is one byte of the invoice's fingerprint.</figcaption>
+      </figure>
+    </div>
   </section>
-  <section class="wide" id="checks"></section>
+
+  <section class="problem">
+    <div class="wrap">
+      <div><h2>A payment screenshot doesn't prove an invoice was paid.</h2>
+      <p>It shows that someone, somewhere, moved some money. Payment evidence has to be identifiable, and tied to the original invoice.</p></div>
+      <dl class="asks">
+        <div><dt>Did the payment go through?</dt><dd>Settled reads the transaction from Stellar and checks that it succeeded.</dd></div>
+        <div><dt>Which invoice was it for?</dt><dd>The payment carries the invoice's own fingerprint, inside the signed transaction.</dd></div>
+        <div><dt>Has the invoice changed since?</dt><dd>Change a name, an address or an amount, and the fingerprint no longer matches.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="how" id="how-it-works">
+    <div class="wrap">
+      <h2>How Settled works</h2>
+      <ol>
+        <li><div class="pic"><dl><dt>Invoice</dt><dd>SETTLED-INV-0001</dd><dt>Amount</dt><dd>1.00 USDC</dd><dt>Payer</dt><dd>Alice Testnet Ltd</dd></dl></div><h3>Create an invoice</h3><p>Who is paid, who pays, how much, and in which asset.</p></li>
+        <li><div class="pic"><div data-bars></div><p class="mono" data-fp></p></div><h3>Generate its fingerprint</h3><p>A SHA-256 hash of the whole invoice. The same invoice always gives the same one.</p></li>
+        <li><div class="pic"><dl><dt>Memo</dt><dd class="mono">07c0d1b9…09e5</dd><dt>Paid</dt><dd>1.00 USDC</dd><dt>Ledger</dt><dd>6366242</dd></dl></div><h3>Match a Stellar transaction</h3><p>The payer sends USDC with the fingerprint in the memo. Settled looks it up by its hash.</p></li>
+        <li><div class="pic"><ul><li>Transaction succeeded</li><li>Fingerprint identical</li><li>Payer and payee match</li><li>Amount is exact</li></ul></div><h3>Inspect the evidence</h3><p>Every check shows what was expected and what was found.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>What you can do with it</h2>
+      <div class="trio">
+        <a class="feat main" href="#verify"><h3>Payment verification</h3><p>Compare one Stellar transaction with one invoice. If something is wrong, Settled names it: the amount, the payer, the payee, the asset or the invoice itself.</p>
+          <ul><li>Invoice integrity</li><li>Transaction identity</li><li>Execution on Stellar</li><li>Invoice identification</li><li>Payer and payee</li><li>Payment details</li></ul><span class="go">Verify a payment</span></a>
+        <a class="feat" href="#create"><h3>Invoice creation</h3><p>Fill in six fields and get an invoice with its own fingerprint. Nothing you type leaves the page.</p><span class="go">Create an invoice</span></a>
+        <a class="feat" href="#evidence"><h3>Transaction evidence</h3><p>Real Testnet transactions, with their ledger, time, raw data and a link to a public explorer.</p><span class="go">See the evidence</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="action" id="in-action">
+    <div class="wrap">
+      <h2>See it in action</h2>
+      <div class="scenes">
+        <article><h3>A successful payment</h3><p>Every check passes. The payer, payee, amount, asset and fingerprint all match the invoice.</p><button type="button" class="btn" data-run="paid">Run this check</button></article>
+        <article class="key"><h3>The same invoice, paid twice</h3><p>Both payments pass on their own. One passing check doesn't show that an invoice was paid exactly once.</p><a class="btn" href="#evidence">See both payments</a></article>
+        <article><h3>A failed transaction</h3><p>Stellar recorded it, but the USDC never moved. Settled doesn't accept it as a payment.</p><button type="button" class="btn" data-run="failed">Run this check</button></article>
+      </div>
+      <p class="limit"><b>This is a proof of concept.</b> It verifies individual transactions. It doesn't establish an invoice's complete payment history, and it can't say that an invoice is unpaid.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap"><h2>Ready to verify a payment?</h2><a class="btn big" href="#verify">Open Settled</a><div data-bars></div></div>
+  </section>
 </main>
 
-<main id="view-invoice" hidden>
-  <section class="side">
-    <h1>Create an invoice</h1>
-    <form id="iform" novalidate>
-      <label for="f-id">Invoice number</label><input id="f-id" autocomplete="off">
-      <label for="f-amount">Amount in USDC</label><input id="f-amount" inputmode="decimal" autocomplete="off">
-      <label for="f-iname">From, who gets paid</label><input id="f-iname" autocomplete="off">
-      <label for="f-iaddr">Their Stellar address</label><textarea id="f-iaddr" rows="2" spellcheck="false" autocapitalize="off"></textarea>
-      <label for="f-cname">To, who pays</label><input id="f-cname" autocomplete="off">
-      <label for="f-caddr">Their Stellar address</label><textarea id="f-caddr" rows="2" spellcheck="false" autocapitalize="off"></textarea>
+<main id="view-create" class="app wrap" hidden>
+  <div class="intro"><h1 tabindex="-1">Create an invoice</h1><p>Settled turns it into a fingerprint that a Stellar payment can carry.</p></div>
+  <div class="cols even">
+    <form id="iform" class="card" novalidate>
+      <div class="pair"><div><label for="f-id">Invoice number</label><input id="f-id" autocomplete="off"></div>
+      <div><label for="f-amount">Amount in USDC</label><input id="f-amount" inputmode="decimal" autocomplete="off"></div></div>
+      <fieldset><legend>Invoice issuer / Payee</legend>
+        <label for="f-iname">Name</label><input id="f-iname" autocomplete="off">
+        <label for="f-iaddr">Stellar address</label><textarea id="f-iaddr" class="mono" rows="2" spellcheck="false" autocapitalize="off"></textarea></fieldset>
+      <fieldset><legend>Customer / Payer</legend>
+        <label for="f-cname">Name</label><input id="f-cname" autocomplete="off">
+        <label for="f-caddr">Stellar address</label><textarea id="f-caddr" class="mono" rows="2" spellcheck="false" autocapitalize="off"></textarea></fieldset>
       <p class="error" id="ierr" role="alert"></p>
-      <button type="submit">Create invoice</button>
+      <button type="submit" class="btn primary big">Create invoice</button>
       <p class="note">The form starts with the demo's two Testnet accounts. Nothing you type leaves this page.</p>
     </form>
-  </section>
-  <section class="result" id="made" aria-live="polite"></section>
+    <section id="made" aria-label="Invoice preview"></section>
+  </div>
 </main>
 
-<main id="view-evidence" hidden>
-  <section class="wide"><h1>Transactions on Stellar Testnet</h1><p class="note" id="recnote"></p><div id="txs"></div></section>
-  <section class="wide limits">
-    <h2>What this version doesn't do</h2>
+<main id="view-verify" class="app wrap" hidden>
+  <div class="intro"><h1 tabindex="-1">Verify a payment</h1><p>Check one Stellar transaction against one invoice.</p></div>
+  <div class="cols">
+    <div class="side">
+      <form id="vform" class="card" novalidate>
+        <p class="legend" id="trieslabel">Try an example</p>
+        <div class="tries" id="tries" role="group" aria-labelledby="trieslabel"></div>
+        <label for="pick">Invoice</label>
+        <select id="pick">
+          <option value="sample">SETTLED-INV-0001, paid on Testnet</option>
+          <option value="mine" disabled>The invoice you created (none yet)</option>
+          <option value="json">Invoice JSON, pasted or edited</option>
+        </select>
+        <div id="jsonbox" hidden>
+          <label for="ijson">Invoice JSON</label>
+          <textarea id="ijson" class="mono" rows="9" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <label for="hash">Transaction hash</label>
+        <textarea id="hash" class="mono" rows="3" spellcheck="false" autocapitalize="off" placeholder="64 characters, from the payment"></textarea>
+        <fieldset id="srcs" class="radios">
+          <legend>Read the transaction from</legend>
+          <label><input type="radio" name="src" id="src-live" value="live"> Stellar Testnet, live</label>
+          <label><input type="radio" name="src" id="src-rec" value="recorded"> Recorded copy</label>
+        </fieldset>
+        <p class="note" id="srcnote"></p>
+        <button type="submit" class="btn primary big" id="go"><span>Verify payment</span></button>
+      </form>
+    </div>
+    <div class="answer">
+      <section id="result" aria-label="Result"></section>
+      <section id="checks" aria-label="Checks"></section>
+      <p class="sr" id="say" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<main id="view-evidence" class="app wrap" hidden>
+  <div class="intro"><h1 tabindex="-1">Transaction evidence</h1><p id="recnote"></p></div>
+  <section class="demo">
+    <div class="words"><p class="flag">Important demonstration</p><h2>The same invoice was paid twice.</h2>
+    <p>Both transactions succeeded individually. The current proof of concept checks one transaction at a time, so passing an individual transaction check does not establish that the invoice was paid exactly once.</p></div>
+    <div class="two" id="twice"></div>
+  </section>
+  <section><h2>Failed transaction</h2><div id="failed"></div></section>
+  <section class="quiet"><h2>Account setup</h2><p>These prepared the two accounts to hold USDC. They paid nothing.</p><div id="setups"></div></section>
+  <section class="quiet limits"><h2>What this version doesn't do</h2>
     <ul>
       <li>It checks one transaction at a time. It can't say that an invoice is unpaid, or that it was paid twice.</li>
       <li>It trusts one Horizon server to say whether a transaction succeeded.</li>
       <li>This page can't send a payment. Payments are made with the command line tool.</li>
       <li>It recognises plain USDC payments only, one per transaction.</li>
-    </ul>
-  </section>
+      <li>It compares the asset with the one named in the invoice. For a pasted invoice, check that the asset issuer is one you trust.</li>
+    </ul></section>
 </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#home" aria-label="Settled, homepage"><!--LOGO-->Settled</a><p>Invoice and payment verification on Stellar.</p></div>
+    <p>Demonstration on Stellar Testnet. The accounts are test accounts and the USDC has no value.</p>
+    <nav aria-label="Project"><a href="https://github.com/EM3K4/settled-poc" target="_blank" rel="noopener">Source code on GitHub</a><a href="https://stellar.expert/explorer/testnet/tx/9fac55c2aab41a804a005f6ced6194a9443a8f77f46691fce0d22fe6bc903382" target="_blank" rel="noopener">Sample payment on the explorer</a></nav>
+  </div>
+</footer>
 <div id="toast" role="status"></div>
 <script type="module">/*JS*/</script>
 </body>
