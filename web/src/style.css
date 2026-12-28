@@ -1,0 +1,70 @@
+@font-face{font-family:"Inter Tight";src:url(FONT_DATA) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#d3dadf,#14181b);--paper:light-dark(#fff,#22282c);--ink:light-dark(#101416,#eef2f4);--soft:light-dark(#4a555c,#a9b5bc);
+--line:light-dark(#b4bfc6,#3b454b);--field:light-dark(#fff,#1a1f22);
+--ok:light-dark(#0a6b43,#5fd6a0);--bad:light-dark(#c01d13,#ff8a7f);--wait:light-dark(#875000,#f0b85a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px max(5vw,16px);max-width:1240px;margin:auto}
+header strong{font-size:22px;font-weight:750;letter-spacing:-.02em}
+.net{color:var(--soft);font-size:14px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;color:inherit;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);max-width:1240px;margin:auto;padding:12px max(5vw,16px) 56px;align-items:start}
+.wide{grid-column:1/-1}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0 0 16px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:16px;margin:18px 0 0}
+p{margin:0 0 12px}.note{color:var(--soft);font-size:14.5px}.error{color:var(--bad);font-weight:600}.error:empty{display:none}
+label,legend{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px;padding:0}
+input:not([type=radio]),select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:inherit;font:inherit}
+textarea{resize:vertical;overflow-wrap:anywhere;line-height:1.4}
+#ijson{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace}
+fieldset{border:0;padding:0;margin:0}fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 18px 0 0;font-weight:500;font-size:16px}
+input[type=radio]{width:20px;height:20px;accent-color:var(--ink);margin:0}
+label:has(:disabled){color:var(--soft)}
+button{min-height:46px;padding:10px 18px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:600;line-height:1.2;cursor:pointer}
+button[type=submit]{width:100%;margin:10px 0 12px;background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tries{display:flex;flex-wrap:wrap;gap:8px}.tries button{min-height:44px;padding:8px 14px;border-color:var(--line);border-radius:22px;font-weight:500;font-size:15px}
+.tries button[aria-pressed=true]{border-color:var(--ink);background:var(--paper);font-weight:650}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}
+/* the invoice sheet */
+.sheet{position:relative;background:var(--paper);padding:clamp(20px,3vw,34px);box-shadow:0 1px 0 var(--line),0 18px 30px -18px #0006}
+.sheet .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline;color:var(--soft);font-size:14.5px}
+.sheet .top b{color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.amt{font-size:clamp(44px,8vw,72px);line-height:1;font-weight:650;letter-spacing:-.04em;margin:22px 0 20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.amt small{font-size:.38em;letter-spacing:0;font-weight:600;margin-left:.3em}
+.verdict{margin:0 calc(-1*clamp(20px,3vw,34px));padding:14px clamp(20px,3vw,34px);background:var(--c);color:var(--paper)}
+.verdict b{display:block;font-size:clamp(24px,3.4vw,32px);line-height:1.1;letter-spacing:-.02em}
+.verdict span{display:block;margin-top:4px;font-size:15.5px}
+.ok{--c:var(--ok)}.bad{--c:var(--bad)}.wait{--c:var(--wait)}
+dl{margin:18px 0 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 12px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.addr{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.chk{border-top:1px solid var(--line)}
+.chk summary{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 0;cursor:pointer;list-style:none}
+.chk summary::-webkit-details-marker{display:none}
+.chk summary::after{content:"Details";margin-left:auto;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chk[open] summary::after{content:"Hide"}
+.tag{flex:none;width:44px;font-weight:700;color:var(--c)}
+.chk dl{margin:0 0 14px;font-size:14px}
+.tx{background:var(--paper);padding:18px clamp(16px,3vw,28px);margin-top:12px}
+.tx .head{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between}
+.tx p{margin:6px 0 0}.tx .st{font-weight:700;color:var(--c)}
+.hash{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+pre{overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:12px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.limits ul{margin:0;padding-left:20px;max-width:70ch}.limits li{margin:6px 0}
+.result{scroll-margin-top:12px}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:600}#toast:empty{display:none}
+@media(max-width:760px){
+main{grid-template-columns:minmax(0,1fr);padding-top:4px}.group{grid-template-columns:minmax(0,1fr)}
+nav{order:3;width:100%;margin:4px 0 0;background:light-dark(#c0c9cf,#22282c);border-radius:24px;padding:3px}nav a{flex:1;justify-content:center}
+.net{margin-left:auto}.sheet dl{grid-template-columns:5.2em minmax(0,1fr)}}

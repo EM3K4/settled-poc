@@ -13,15 +13,34 @@ What it proves, on Stellar **Testnet**:
 5. The payment's sender, recipient, amount and asset are checked against the invoice.
 6. Altering the invoice in any way makes verification fail.
 
-There is no dashboard, no database and no smart contract. It uses only classic `ChangeTrust`
-and `Payment` operations.
+There is no database and no smart contract. It uses only classic `ChangeTrust` and `Payment`
+operations. A small [demo page](#demo-page) runs the same verification code in a browser.
 
 > **Testnet only.** All accounts and USDC here are Stellar Testnet assets with no value. The
 > network passphrase is hard-coded to `Networks.TESTNET`, and the submit path refuses any
 > transaction built for another network.
 
+## Quick check
+
+This verifies a real, recorded Testnet payment. It needs no keys, no funding and no `.env`, and it
+only reads from the network.
+
+```bash
+git clone https://github.com/EM3K4/settled-poc.git
+cd settled-poc
+npm ci
+npm run verify -- 9fac55c2aab41a804a005f6ced6194a9443a8f77f46691fce0d22fe6bc903382
+npm run demo:tamper -- 9fac55c2aab41a804a005f6ced6194a9443a8f77f46691fce0d22fe6bc903382
+```
+
+`verify` ends with 14 `PASS` checks. `demo:tamper` accepts the original invoice and rejects six
+altered copies of it. The same transaction on a public explorer:
+https://stellar.expert/explorer/testnet/tx/9fac55c2aab41a804a005f6ced6194a9443a8f77f46691fce0d22fe6bc903382
+
 ## Contents
 
+- [Quick check](#quick-check)
+- [Demo page](#demo-page)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Configuration](#configuration)
@@ -35,6 +54,21 @@ and `Payment` operations.
 - [Security](#security)
 - Technical design (schema, canonicalization, MemoHash, verification, architecture):
   **[docs/TECHNICAL.md](docs/TECHNICAL.md)**
+
+## Demo page
+
+`web/` is a mobile-friendly page with three views: create an invoice, check a Testnet payment
+against it, and see the recorded transactions. It imports `src/invoice.ts`, `src/amount.ts` and
+`src/verify.ts` unchanged. It holds no keys and can't send a payment.
+
+```bash
+npm ci
+cd web
+npm ci
+npm start      # http://localhost:4173
+```
+
+Its limits and its own tests are described in [web/README.md](web/README.md).
 
 ## Requirements
 
@@ -52,11 +86,13 @@ and `Payment` operations.
 | `@types/node` (dev) | 26.6.12 | Node type definitions |
 
 Versions are pinned exactly in `package.json`, and `package-lock.json` is committed.
+`overrides` pins `axios`, which the Stellar SDK depends on, to 1.22.0 because earlier versions have
+published security advisories.
 
 ## Installation
 
 ```bash
-git clone <repository-url> settled-poc
+git clone https://github.com/EM3K4/settled-poc.git
 cd settled-poc
 npm ci
 npm run typecheck
@@ -221,15 +257,23 @@ npm run setup
 npm run trustlines
 # fund Alice at https://faucet.circle.com/ (Stellar Testnet), then:
 npm run balances
-npm run invoice                # writes fixtures/invoice.json (refuses to overwrite without --force)
-npm run fingerprint
-npm run pay                    # run ONCE: every run is a new payment
-npm run verify -- <hash>
-npm run demo:tamper -- <hash>
-SETTLED_TX_HASH=<hash> npm run test:live
+npm run invoice -- my-invoice.json --id MY-INV-0001
+npm run fingerprint -- my-invoice.json
+npm run pay -- my-invoice.json          # run ONCE: every run is a new payment
+npm run verify -- my-invoice.json <hash>
+npm run demo:tamper -- <hash> my-invoice.json
 ```
 
-PowerShell: `$env:SETTLED_TX_HASH="<hash>"; npm run test:live`
+Use your own invoice file, as above. The committed `fixtures/invoice.json` names the accounts that
+made the recorded payment, so `npm run pay` refuses it with your keys.
+
+The live tests check `fixtures/invoice.json`, so give them the recorded payment's hash:
+
+```bash
+SETTLED_TX_HASH=9fac55c2aab41a804a005f6ced6194a9443a8f77f46691fce0d22fe6bc903382 npm run test:live
+```
+
+PowerShell: `$env:SETTLED_TX_HASH="9fac55c2aab41a804a005f6ced6194a9443a8f77f46691fce0d22fe6bc903382"; npm run test:live`
 
 ## Testing
 
@@ -332,6 +376,7 @@ settled-poc/
 ├── fixtures/
 │   ├── invoice.json             SETTLED-INV-0001 (schema v2), the invoice paid on Testnet
 │   └── legacy-v1/               retired schema-v1 invoices kept for the record
+├── web/                         browser demo page, with its own package.json and tests
 ├── docs/TECHNICAL.md            schema, canonicalization, MemoHash, verification, architecture
 ├── .env.example                 variable names with placeholders only
 ├── LICENSE                      MIT

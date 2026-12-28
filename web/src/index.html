@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<title>Settled demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <strong>Settled</strong>
+  <span class="net">Stellar Testnet, no real money</span>
+  <nav aria-label="Main">
+    <a href="#invoice">Create</a><a href="#verify">Verify</a><a href="#evidence">Evidence</a>
+  </nav>
+</header>
+
+<main id="view-verify">
+  <section class="result" aria-live="polite" id="result"></section>
+  <section class="side">
+    <h1>Check a payment against its invoice</h1>
+    <div class="tries" id="tries" role="group" aria-label="Examples"></div>
+    <form id="vform" novalidate>
+      <label for="pick">Invoice</label>
+      <select id="pick">
+        <option value="sample">SETTLED-INV-0001, paid on Testnet</option>
+        <option value="mine" disabled>The invoice you created (none yet)</option>
+        <option value="json">Invoice JSON, pasted or edited</option>
+      </select>
+      <div id="jsonbox" hidden>
+        <label for="ijson">Invoice JSON</label>
+        <textarea id="ijson" rows="9" spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+      <label for="hash">Transaction hash</label>
+      <textarea id="hash" rows="2" spellcheck="false" autocapitalize="off" placeholder="64 characters, from the payment"></textarea>
+      <fieldset id="srcs">
+        <legend>Read the transaction from</legend>
+        <label><input type="radio" name="src" id="src-live" value="live"> Stellar Testnet, live</label>
+        <label><input type="radio" name="src" id="src-rec" value="recorded"> Recorded copy</label>
+      </fieldset>
+      <p class="note" id="srcnote"></p>
+      <button type="submit" id="go">Check payment</button>
+    </form>
+  </section>
+  <section class="wide" id="checks"></section>
+</main>
+
+<main id="view-invoice" hidden>
+  <section class="side">
+    <h1>Create an invoice</h1>
+    <form id="iform" novalidate>
+      <label for="f-id">Invoice number</label><input id="f-id" autocomplete="off">
+      <label for="f-amount">Amount in USDC</label><input id="f-amount" inputmode="decimal" autocomplete="off">
+      <label for="f-iname">From, who gets paid</label><input id="f-iname" autocomplete="off">
+      <label for="f-iaddr">Their Stellar address</label><textarea id="f-iaddr" rows="2" spellcheck="false" autocapitalize="off"></textarea>
+      <label for="f-cname">To, who pays</label><input id="f-cname" autocomplete="off">
+      <label for="f-caddr">Their Stellar address</label><textarea id="f-caddr" rows="2" spellcheck="false" autocapitalize="off"></textarea>
+      <p class="error" id="ierr" role="alert"></p>
+      <button type="submit">Create invoice</button>
+      <p class="note">The form starts with the demo's two Testnet accounts. Nothing you type leaves this page.</p>
+    </form>
+  </section>
+  <section class="result" id="made" aria-live="polite"></section>
+</main>
+
+<main id="view-evidence" hidden>
+  <section class="wide"><h1>Transactions on Stellar Testnet</h1><p class="note" id="recnote"></p><div id="txs"></div></section>
+  <section class="wide limits">
+    <h2>What this version doesn't do</h2>
+    <ul>
+      <li>It checks one transaction at a time. It can't say that an invoice is unpaid, or that it was paid twice.</li>
+      <li>It trusts one Horizon server to say whether a transaction succeeded.</li>
+      <li>This page can't send a payment. Payments are made with the command line tool.</li>
+      <li>It recognises plain USDC payments only, one per transaction.</li>
+    </ul>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module">/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "settled-demo-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Mobile demo page for Settled. Runs the repository's own invoice and verification code in the browser.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node serve.mjs",
+    "record": "node record.mjs",
+    "test": "node build.mjs && tsx --test test/parity.test.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter-tight": "6.0.1",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.16"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.1",
+    "buffer": "6.0.3"
+  }
+}
