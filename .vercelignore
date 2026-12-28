@@ -1,0 +1,9 @@
+# Never upload secrets, even from a working copy that has them.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets
+node_modules
+web/dist

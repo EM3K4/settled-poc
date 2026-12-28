@@ -57,8 +57,9 @@ https://stellar.expert/explorer/testnet/tx/9fac55c2aab41a804a005f6ced6194a9443a8
 
 ## Demo page
 
-`web/` is a mobile-friendly page with three views: create an invoice, check a Testnet payment
-against it, and see the recorded transactions. It imports `src/invoice.ts`, `src/amount.ts` and
+`web/` holds a homepage and the Settled app, which has three views: **Create** an invoice,
+**Verify** a Testnet payment against it, and see the recorded transactions under **Evidence**.
+It works on phones and desktops. It imports `src/invoice.ts`, `src/amount.ts` and
 `src/verify.ts` unchanged. It holds no keys and can't send a payment.
 
 ```bash
@@ -376,7 +377,7 @@ settled-poc/
 ├── fixtures/
 │   ├── invoice.json             SETTLED-INV-0001 (schema v2), the invoice paid on Testnet
 │   └── legacy-v1/               retired schema-v1 invoices kept for the record
-├── web/                         browser demo page, with its own package.json and tests
+├── web/                         homepage and browser app, with their own package.json and tests
 ├── docs/TECHNICAL.md            schema, canonicalization, MemoHash, verification, architecture
 ├── .env.example                 variable names with placeholders only
 ├── LICENSE                      MIT
