@@ -1,8 +1,8 @@
 # Settled PoC — technical design
 
 This document covers the invoice schema, canonicalization, fingerprinting, MemoHash usage, the
-verification algorithm, the architecture and the main technical decisions. For setup and
-usage, see the [README](../README.md).
+verification algorithm, the architecture and the main technical decisions. For an
+overview, see the [README](../README.md). For setup and commands, see the [command line guide](CLI.md).
 
 ## 1. Invoice schema v2
 
@@ -113,8 +113,9 @@ Properties this relies on:
 
 - **The memo is covered by the signature.** It's part of the signed envelope, so it can't be
   altered without invalidating the transaction hash and the signature.
-- **The memo binds by commitment.** Only the hash is on-chain, so the invoice's contents stay
-  private. Anyone holding the invoice can recompute the hash, and anyone without it learns nothing.
+- **The memo binds by commitment.** Only the hash is on-chain, not the invoice's text. Anyone holding the
+  invoice can recompute the hash. The payment itself is public, as every Stellar payment is: both
+  addresses, the amount and the asset. Someone who guesses every field exactly could confirm the guess.
 - **`MEMO_TEXT` is not accepted.** It holds at most 28 bytes, which is too small for a digest.
   Verification requires the memo type to be `MEMO_HASH`.
 
